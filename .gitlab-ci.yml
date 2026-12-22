@@ -96,6 +96,11 @@ molecule_rocky10:
     - avx2
   script:
     - MOLECULE_DISTRIB=rocky10 molecule test
+molecule_rocky8:
+  <<: *molecule_job_template
+  image: lotusnoir/molecule_play:2.15.13
+  script:
+    - MOLECULE_DISTRIB=rocky8 molecule test
 molecule_rocky9:
   <<: *molecule_job_template
   image: lotusnoir/molecule_play:2.18.11
@@ -143,6 +148,8 @@ changelog:
     - job: molecule_redhat9
       optional: true
     - job: molecule_rocky10
+      optional: true
+    - job: molecule_rocky8
       optional: true
     - job: molecule_rocky9
       optional: true

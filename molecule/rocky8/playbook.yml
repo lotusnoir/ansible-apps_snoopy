@@ -1,0 +1,23 @@
+---
+- name: Run role
+  hosts: all
+  become: true
+  any_errors_fatal: true
+  gather_facts: false
+
+  pre_tasks:
+    - name: Get minimal facts
+      ansible.builtin.setup:
+        gather_subset:
+          - '!all'
+          - distribution
+
+  tasks:
+    - name: Include role
+      ansible.builtin.include_role:
+        name: ansible-apps_snoopy
+      vars:
+        snoopy_install_mode: "src"
+        snoopy_ini_options: |
+          output = file:/var/log/snoopy.log
+          message_format = "login=%{login} cmdline=%{cmdline}"
